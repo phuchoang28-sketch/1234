@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tớ thích cậu 💖</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  h1 {
+    color: #fff;
+    margin-top: 100px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 5px #ff6b81;
+  }
+
+  button {
+    margin-top: 40px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ff6b81;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ff4757;
+    transform: scale(1.1);
+  }
+
+  #message {
+    display: none;
+    margin-top: 40px;
+    font-size: 1.8em;
+    color: white;
+    text-shadow: 1px 1px 5px #ff6b81;
+  }
+
+  /* Hiệu ứng trái tim bay */
+  .heart {
+    position: fixed;
+    bottom: 0;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-600px) scale(1.5); opacity: 0; }
+  }
+
+  #musicBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+  <h1>Hé lô 💕</h1>
+  <p>Tớ có điều này muốn nói...</p>
+  <button onclick="showLove()">Bấm vào đây nè 💌</button>
+
+  <div id="message">Con cá chà bặc </div>
+
+  <!-- Nhạc nền -->
+  <audio id="bgMusic" loop>
+    <source src="assets/audio/Ngày Đầu Tiên.mp3" type="audio/mpeg" >
+  </audio>
+
+  <button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function showLove() {                                                                        
+      document.getElementById("message").style.display = "block";
+      for (let i = 0; i < 20; i++) {
+        createHeart();
+      }
+      // Tự bật nhạc khi bấm nút tỏ tình
+      if (!isPlaying) toggleMusic();
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (15 + Math.random() * 25) + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    // Tạo tim bay nhẹ nhàng liên tục
+    setInterval(createHeart, 1000);
+  </script>
+</body>
+</html>
